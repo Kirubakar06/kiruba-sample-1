@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savoria Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <i class="fa-solid fa-utensils logo-icon"></i>
+            <h1 class="app-title">Savoria</h1>
+            <p class="app-subtitle">Taste the Excellence</p>
+        </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="screen">
+        <div class="form-container">
+            <h2>Welcome Back</h2>
+            <p>Login to continue</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="text" id="login-input" placeholder="Email or Mobile Number" required>
+                </div>
+                <button type="submit" class="primary-btn">Login <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LOCATION SCREEN -->
+    <div id="location-screen" class="screen">
+        <div class="header">
+            <h2>Select Location</h2>
+            <p>Choose your district for delivery</p>
+        </div>
+        <div class="location-container">
+            <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="location-search" placeholder="Search District...">
+            </div>
+            <ul id="district-list" class="district-list">
+                <!-- Populated by JS -->
+            </ul>
+        </div>
+        <button id="location-next-btn" class="primary-btn bottom-btn disabled">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- MENU SCREEN -->
+    <div id="menu-screen" class="screen">
+        <div class="header">
+            <h2>Our Menu</h2>
+            <p>Discover our delicious offerings</p>
+        </div>
+        <div class="menu-container" id="menu-list">
+            <!-- Populated by JS -->
+        </div>
+        <div class="floating-bottom-bar">
+            <div class="total-price">Total: <span id="cart-total">₹0</span></div>
+            <button id="menu-next-btn" class="primary-btn">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- PAYMENT SCREEN -->
+    <div id="payment-screen" class="screen">
+        <div class="header">
+            <button class="back-btn" id="payment-back-btn"><i class="fa-solid fa-arrow-left"></i></button>
+            <h2>Payment</h2>
+            <p>Complete your order</p>
+        </div>
+        <div class="payment-container">
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <p>Total Amount: <strong id="payment-total">₹0</strong></p>
+            </div>
+            
+            <h3>Select Payment Method</h3>
+            <div class="payment-methods">
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="gpay" checked>
+                    <div class="payment-card">
+                        <i class="fa-brands fa-google-pay gpay-icon"></i>
+                        <span>Google Pay</span>
+                    </div>
+                </label>
+                
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="card">
+                    <div class="payment-card">
+                        <i class="fa-regular fa-credit-card"></i>
+                        <span>Credit / Debit Card</span>
+                    </div>
+                </label>
+                
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="cod">
+                    <div class="payment-card">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <span>Cash on Delivery</span>
+                    </div>
+                </label>
+            </div>
+            
+            <button id="place-order-btn" class="primary-btn full-width-btn">Place Order</button>
+        </div>
+    </div>
+    
+    <!-- ORDER SUCCESS MODAL -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+            <h2>Order Placed!</h2>
+            <p>Your delicious food is on the way.</p>
+            <button id="home-btn" class="primary-btn">Back to Home</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
